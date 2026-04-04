@@ -12,7 +12,8 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.secret_key = 'zerogravity_secret_key_2024'
 
-DATABASE = 'database.db'
+# Use Render Persistent Disk path if provided, otherwise default to local
+DATABASE = os.environ.get('DB_PATH', 'database.db')
 
 MAIL_SERVER = 'smtp.gmail.com'
 MAIL_PORT = 587
@@ -727,4 +728,4 @@ def admin_settings():
 # ─────────────────────────────────────────
 if __name__ == '__main__':
     init_db()
-    app.run(debug=True)
+    app.run()
